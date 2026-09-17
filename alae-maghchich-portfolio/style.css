@@ -1231,11 +1231,25 @@ footer {
   position: relative; z-index: 1;
 }
 
+.footer-intro { display: flex; flex-direction: column; gap: 4px; }
+
 .footer-copy {
   font-family: var(--font-mono);
   font-size: 0.65rem;
   color: var(--text-dim);
   letter-spacing: 0.1em;
+}
+
+.footer-message {
+  color: var(--text);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.footer-meta {
+  display: flex;
+  align-items: center;
+  gap: 24px;
 }
 
 .footer-status {
@@ -1249,6 +1263,16 @@ footer {
   background: #00ff88;
   box-shadow: 0 0 8px #00ff88;
   animation: pulse 2s ease infinite;
+}
+
+footer .social-links {
+  margin-top: 0;
+  gap: 12px;
+}
+
+footer .social-link {
+  width: 34px;
+  height: 34px;
 }
 
 @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
@@ -1278,7 +1302,9 @@ footer {
   .background-grid { grid-template-columns: 1fr; }
   .projects-grid { grid-template-columns: 1fr; }
 
-  footer { flex-direction: column; gap: 12px; text-align: center; }
+  footer { flex-direction: column; gap: 20px; text-align: center; }
+  .footer-intro, .footer-meta { align-items: center; }
+  .footer-meta { flex-direction: column; gap: 14px; }
 
   body { cursor: auto; }
   #cursor-dot, #cursor-ring { display: none; }

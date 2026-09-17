@@ -137,20 +137,27 @@ const NavHighlight = (() => {
     const navLinks = document.querySelectorAll('.nav-link');
     const nav = document.getElementById('main-nav');
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          navLinks.forEach(l => l.classList.remove('active'));
-          const match = document.querySelector(`.nav-link[href="#${e.target.id}"]`);
-          if (match) match.classList.add('active');
-        }
-      });
-    }, { threshold: 0.4 });
+    function updateActiveLink() {
+      const readingPosition = window.scrollY + window.innerHeight * 0.35;
+      let activeSection = sections[0];
 
-    sections.forEach(s => observer.observe(s));
+      sections.forEach(section => {
+        if (section.offsetTop <= readingPosition) activeSection = section;
+      });
+
+      navLinks.forEach(link => {
+        link.classList.toggle(
+          'active',
+          link.getAttribute('href') === `#${activeSection.id}`
+        );
+      });
+    }
+
+    updateActiveLink();
 
     window.addEventListener('scroll', () => {
       nav.classList.toggle('scrolled', window.scrollY > 60);
+      updateActiveLink();
     });
   }
   return { init };
