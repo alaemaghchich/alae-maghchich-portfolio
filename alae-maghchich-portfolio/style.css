@@ -751,7 +751,6 @@ section {
 
 .skill-item:hover .skill-icon {
   border-color: var(--accent);
-  box-shadow: var(--glow-accent);
 }
 
 .skill-name {
